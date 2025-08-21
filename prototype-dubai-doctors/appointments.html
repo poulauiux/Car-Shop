@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubai Doctors | Appointments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-left">
+        <a class="btn btn-ghost" href="index.html">←</a>
+        <div class="brand" data-i18n="appts.title">My Appointments</div>
+      </div>
+      <div class="appbar-right">
+        <button id="langToggle" class="btn btn-ghost" data-i18n="langToggle">AR</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="list">
+        <div class="appt-card">
+          <div class="appt-head">
+            <div>
+              <div class="strong">Thu 24 • 15:40</div>
+              <div class="subt">Dr. Sara Al Tamimi • Dubai Marina Clinic</div>
+            </div>
+            <div class="status success" data-i18n="appts.upcoming">Upcoming</div>
+          </div>
+          <div class="appt-actions">
+            <a class="btn btn-secondary" href="booking.html" data-i18n="appts.reschedule">Reschedule</a>
+            <button class="btn btn-ghost" data-i18n="appts.cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="appt-card">
+          <div class="appt-head">
+            <div>
+              <div class="strong">Mon 14 • 10:20</div>
+              <div class="subt">Telehealth • Dr. Omar Khan</div>
+            </div>
+            <div class="status" data-i18n="appts.past">Past</div>
+          </div>
+          <div class="appt-actions">
+            <button class="btn btn-ghost" data-i18n="appts.receipt">View receipt</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="tab active" href="appointments.html" data-i18n="nav.appointments">Appointments</a>
+      <a class="tab" href="#" data-i18n="nav.account">Account</a>
+    </nav>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+

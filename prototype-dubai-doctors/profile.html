@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubai Doctors | Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-left">
+        <a class="btn btn-ghost" href="results.html">←</a>
+        <div class="brand" data-i18n="profile.title">Doctor</div>
+      </div>
+      <div class="appbar-right">
+        <button id="langToggle" class="btn btn-ghost" data-i18n="langToggle">AR</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card p-md gap-sm">
+        <div class="profile-head">
+          <img class="avatar-lg" src="https://i.pravatar.cc/120?img=12" alt="Doctor" />
+          <div class="stack">
+            <div class="title-strong">Dr. Sara Al Tamimi</div>
+            <div class="subt">Dermatology • DHA Verified</div>
+            <div class="meta"><span>⭐ 4.8</span><span>•</span><span>12 yrs</span><span>•</span><span>EN/AR</span></div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="badge">Aetna</span>
+          <span class="badge">Daman</span>
+          <span class="badge">AXA</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-link active" data-tab="about" data-i18n="profile.about">About</button>
+          <button class="tab-link" data-tab="availability" data-i18n="profile.availability">Availability</button>
+          <button class="tab-link" data-tab="reviews" data-i18n="profile.reviews">Reviews</button>
+        </div>
+        <div class="tab-panel" id="tab-about">
+          <p class="body">Specialist dermatologist treating acne, eczema, cosmetic dermatology. Trained at XYZ Hospital.</p>
+          <p class="body"><strong data-i18n="profile.feesLabel">Fees</strong>: AED 350 • <span data-i18n="profile.cancel">24h free cancellation</span></p>
+        </div>
+        <div class="tab-panel hidden" id="tab-availability">
+          <div class="calendar-row">
+            <button class="day">Mon 21</button>
+            <button class="day">Tue 22</button>
+            <button class="day selected">Wed 23</button>
+            <button class="day">Thu 24</button>
+            <button class="day">Fri 25</button>
+          </div>
+          <div class="slots">
+            <button class="slot">15:20</button>
+            <button class="slot">15:40</button>
+            <button class="slot">16:10</button>
+            <button class="slot">16:30</button>
+            <button class="slot">17:10</button>
+          </div>
+        </div>
+        <div class="tab-panel hidden" id="tab-reviews">
+          <div class="review">
+            <div class="review-head">⭐ 5 • Aisha</div>
+            <div class="review-body">Very professional and kind. Clear treatment plan.</div>
+          </div>
+          <div class="review">
+            <div class="review-head">⭐ 4 • Daniel</div>
+            <div class="review-body">On time, helpful advice.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="sticky-cta">
+      <a class="btn btn-primary" href="booking.html" data-i18n="profile.bookClinic">Book in-clinic</a>
+      <a class="btn btn-secondary" href="booking.html?type=tele" data-i18n="profile.bookVideo">Book video</a>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>
+      const links = document.querySelectorAll('.tab-link');
+      const panels = {
+        about: document.getElementById('tab-about'),
+        availability: document.getElementById('tab-availability'),
+        reviews: document.getElementById('tab-reviews'),
+      };
+      links.forEach(l => l.addEventListener('click', () => {
+        links.forEach(x => x.classList.remove('active'));
+        l.classList.add('active');
+        Object.values(panels).forEach(p => p.classList.add('hidden'));
+        panels[l.dataset.tab].classList.remove('hidden');
+      }));
+    </script>
+  </body>
+  </html>
+
