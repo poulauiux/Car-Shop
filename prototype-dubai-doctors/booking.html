@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubai Doctors | Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-left">
+        <a class="btn btn-ghost" href="profile.html">←</a>
+        <div class="brand" data-i18n="booking.title">Book appointment</div>
+      </div>
+      <div class="appbar-right">
+        <button id="langToggle" class="btn btn-ghost" data-i18n="langToggle">AR</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <form class="flow card p-md" id="bookingForm" onsubmit="return false;">
+        <div class="group">
+          <label class="label" for="reason" data-i18n="booking.reason">Reason for visit</label>
+          <input id="reason" class="input" placeholder="Skin rash" />
+          <div class="chip-row mt-xs">
+            <button type="button" class="chip" data-fill="#reason">Follow-up</button>
+            <button type="button" class="chip" data-fill="#reason">New issue</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label" data-i18n="booking.type">Appointment type</label>
+          <div class="toggle-group">
+            <label class="toggle"><input type="radio" name="mode" value="clinic" checked /> <span data-i18n="booking.inClinic">In-clinic</span></label>
+            <label class="toggle"><input type="radio" name="mode" value="tele" /> <span data-i18n="booking.telehealth">Telehealth</span></label>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label" data-i18n="booking.time">Date & time</label>
+          <div class="calendar-row">
+            <button class="day">Wed 23</button>
+            <button class="day selected">Thu 24</button>
+            <button class="day">Fri 25</button>
+          </div>
+          <div class="slots">
+            <button class="slot">15:20</button>
+            <button class="slot selected">15:40</button>
+            <button class="slot">16:10</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label" data-i18n="booking.patient">Patient details</label>
+          <input class="input" placeholder="Full name" />
+          <div class="row">
+            <input class="input" placeholder="DOB (DD/MM/YYYY)" />
+            <input class="input" placeholder="Emirates ID" />
+          </div>
+          <div class="row">
+            <input class="input" placeholder="Mobile" />
+            <input class="input" placeholder="Email" />
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label" data-i18n="booking.insurance">Insurance</label>
+          <div class="row">
+            <input class="input" placeholder="Provider (e.g., Aetna)" />
+            <input class="input" placeholder="Policy number" />
+          </div>
+          <div class="upload">
+            <button type="button" class="btn btn-secondary" data-i18n="booking.upload">Upload card</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label" data-i18n="booking.consent">Consent</label>
+          <label class="checkbox"><input type="checkbox" /> <span data-i18n="booking.pdpl">I agree to PDPL and DHA terms</span></label>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="confirmation.html" data-i18n="booking.confirm">Confirm</a>
+        </div>
+      </form>
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="tab" href="appointments.html" data-i18n="nav.appointments">Appointments</a>
+      <a class="tab" href="#" data-i18n="nav.account">Account</a>
+    </nav>
+
+    <script src="./script.js"></script>
+    <script>
+      document.querySelectorAll('[data-fill]')?.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.querySelector(btn.getAttribute('data-fill'));
+          if (target) target.value = btn.textContent.trim();
+        });
+      });
+    </script>
+  </body>
+  </html>
+

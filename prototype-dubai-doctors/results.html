@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubai Doctors | Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-left">
+        <a class="btn btn-ghost" href="index.html">←</a>
+        <div class="brand" data-i18n="results.title">Results</div>
+      </div>
+      <div class="appbar-right">
+        <button id="langToggle" class="btn btn-ghost" data-i18n="langToggle">AR</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card p-md gap-sm">
+        <div class="search-row">
+          <input class="input flex-1" type="text" placeholder="Dermatology in Dubai" data-i18n-placeholder="results.searchPlaceholder" />
+          <button class="pill" id="filterBtn" data-i18n="results.filters">Filters</button>
+        </div>
+        <div class="chip-row scroll-x">
+          <button class="chip selected">Dermatology</button>
+          <button class="chip">Today</button>
+          <button class="chip">Female</button>
+          <button class="chip">Aetna</button>
+        </div>
+      </section>
+
+      <div class="list doctor-list">
+        <a class="doctor-card" href="profile.html">
+          <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="Doctor" />
+          <div class="info">
+            <div class="line strong">Dr. Sara Al Tamimi</div>
+            <div class="line subt">Dermatology • Dubai Marina Clinic</div>
+            <div class="meta"><span>⭐ 4.8</span><span>•</span><span data-i18n="card.next">Next: 3:20 PM Today</span></div>
+            <div class="meta"><span>AED 350</span><span>•</span><span>Daman, Aetna</span></div>
+          </div>
+          <button class="btn btn-secondary" data-i18n="card.book">Book</button>
+        </a>
+
+        <a class="doctor-card" href="profile.html">
+          <img class="avatar" src="https://i.pravatar.cc/80?img=24" alt="Doctor" />
+          <div class="info">
+            <div class="line strong">Dr. Leila Hassan</div>
+            <div class="line subt">Dermatology • Business Bay Health</div>
+            <div class="meta"><span>⭐ 4.6</span><span>•</span><span data-i18n="card.next">Next: 5:10 PM Today</span></div>
+            <div class="meta"><span>AED 300</span><span>•</span><span>AXA, NAS</span></div>
+          </div>
+          <button class="btn btn-secondary" data-i18n="card.book">Book</button>
+        </a>
+      </div>
+    </main>
+
+    <div class="sheet" id="filterSheet" hidden>
+      <div class="sheet-content">
+        <div class="sheet-header">
+          <div class="title" data-i18n="filters.title">Filters</div>
+          <button class="btn btn-ghost" id="filterClose">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div class="filter-group">
+            <div class="label" data-i18n="filters.availability">Availability</div>
+            <div class="chip-row">
+              <button class="chip">Today</button>
+              <button class="chip">Next 3 days</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="label" data-i18n="filters.insurance">Insurance</div>
+            <div class="chip-row">
+              <button class="chip">Aetna</button>
+              <button class="chip">AXA</button>
+              <button class="chip">Daman</button>
+              <button class="chip">NAS</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="label" data-i18n="filters.gender">Gender</div>
+            <div class="chip-row">
+              <button class="chip">Female</button>
+              <button class="chip">Male</button>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn btn-ghost" id="filterReset" data-i18n="filters.reset">Reset</button>
+          <button class="btn btn-primary" id="filterApply" data-i18n="filters.apply">Show results</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabbar">
+      <a class="tab" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="tab" href="appointments.html" data-i18n="nav.appointments">Appointments</a>
+      <a class="tab" href="#" data-i18n="nav.account">Account</a>
+    </nav>
+
+    <script src="./script.js"></script>
+    <script>
+      const sheet = document.getElementById('filterSheet');
+      const openBtn = document.getElementById('filterBtn');
+      const closeBtn = document.getElementById('filterClose');
+      const applyBtn = document.getElementById('filterApply');
+      const resetBtn = document.getElementById('filterReset');
+      openBtn.addEventListener('click', () => sheet.hidden = false);
+      closeBtn.addEventListener('click', () => sheet.hidden = true);
+      applyBtn.addEventListener('click', () => sheet.hidden = true);
+      resetBtn.addEventListener('click', () => sheet.hidden = true);
+    </script>
+  </body>
+  </html>
+

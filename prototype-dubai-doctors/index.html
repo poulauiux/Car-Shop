@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubai Doctors | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-left">
+        <div class="brand">Dubai Doctors</div>
+      </div>
+      <div class="appbar-right">
+        <button id="langToggle" class="btn btn-ghost" data-i18n="langToggle">AR</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card p-md gap-sm">
+        <div class="search-row">
+          <input id="searchInput" class="input flex-1" type="text" placeholder="Doctor, specialty, or condition" data-i18n-placeholder="search.placeholder" />
+          <button class="pill" id="locationPill">
+            <span class="icon">📍</span>
+            <span data-i18n="home.location">Dubai</span>
+          </button>
+        </div>
+        <div class="toggle-group" role="tablist">
+          <button class="toggle active" data-mode="clinic" data-i18n="home.inClinic">In-clinic</button>
+          <button class="toggle" data-mode="tele" data-i18n="home.telehealth">Telehealth</button>
+        </div>
+        <div class="chip-row scroll-x" id="insuranceChips">
+          <button class="chip" data-chip="Aetna">Aetna</button>
+          <button class="chip" data-chip="AXA">AXA</button>
+          <button class="chip" data-chip="Daman">Daman</button>
+          <button class="chip" data-chip="Oman">Oman</button>
+          <button class="chip" data-chip="Neuron">Neuron</button>
+          <button class="chip" data-chip="NAS">NAS</button>
+        </div>
+        <button class="btn btn-primary mt-sm" onclick="window.location.href='results.html'" data-i18n="home.searchCta">Search</button>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title" data-i18n="home.specialties">Specialties</h2>
+        <div class="grid specialties">
+          <a class="specialty" href="results.html"><span>GP</span></a>
+          <a class="specialty" href="results.html"><span>Dermatology</span></a>
+          <a class="specialty" href="results.html"><span>Dentistry</span></a>
+          <a class="specialty" href="results.html"><span>Pediatrics</span></a>
+          <a class="specialty" href="results.html"><span>Orthopedics</span></a>
+          <a class="specialty" href="results.html"><span>OB-GYN</span></a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title" data-i18n="home.popular">Popular near you</h2>
+        <div class="list doctor-list">
+          <a class="doctor-card" href="profile.html">
+            <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="Doctor" />
+            <div class="info">
+              <div class="line strong">Dr. Sara Al Tamimi</div>
+              <div class="line subt">Dermatology • Dubai Marina Clinic</div>
+              <div class="meta"><span>⭐ 4.8</span><span>•</span><span data-i18n="card.next">Next: 3:20 PM Today</span></div>
+              <div class="meta"><span>AED 350</span><span>•</span><span>Daman, Aetna</span></div>
+            </div>
+            <button class="btn btn-secondary" data-i18n="card.book">Book</button>
+          </a>
+
+          <a class="doctor-card" href="profile.html">
+            <img class="avatar" src="https://i.pravatar.cc/80?img=32" alt="Doctor" />
+            <div class="info">
+              <div class="line strong">Dr. Omar Khan</div>
+              <div class="line subt">General Practitioner • JLT Medical</div>
+              <div class="meta"><span>⭐ 4.7</span><span>•</span><span data-i18n="card.next">Next: 4:05 PM Today</span></div>
+              <div class="meta"><span>AED 200</span><span>•</span><span>AXA, NAS</span></div>
+            </div>
+            <button class="btn btn-secondary" data-i18n="card.book">Book</button>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab active" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="tab" href="appointments.html" data-i18n="nav.appointments">Appointments</a>
+      <a class="tab" href="#" data-i18n="nav.account">Account</a>
+    </nav>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
